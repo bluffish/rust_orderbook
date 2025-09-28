@@ -1,4 +1,4 @@
-use std::collections::{BTreeMap, VecDeque, HashMap};
+use std::collections::{BTreeMap, HashMap};
 use crate::types::{OrderBook, Side};
 
 
@@ -33,7 +33,7 @@ pub struct OrderBookImpl {
 }
 
 impl Default for OrderBookImpl {
-    fn default() -> Self { // constructor
+    fn default() -> Self { 
         Self {
             asks: BTreeMap::new(),
             bids: BTreeMap::new(),
@@ -47,7 +47,7 @@ impl Default for OrderBookImpl {
 impl OrderBookImpl {
 
     fn insert_resting(&mut self, id: u64, side: Side, size: i64, price: i64) {
-        let book_side: &mut BTreeMap<i64, Level>;
+        let book_side;
 
         if matches!(side, Side::Ask) {
             book_side = &mut self.asks;
@@ -145,7 +145,7 @@ impl OrderBookImpl {
             }
 
             drop(lvl);
-            Self::remove_empty(&mut self.asks, best_bid_price);
+            Self::remove_empty(&mut self.bids, best_bid_price);
         }
 
         if size > 0 {
